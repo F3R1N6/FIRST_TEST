@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Contacto — {{ empresa.nombre }}{% endblock %}
+
+{% block content %}
+<header class="pagehead">
+  <div class="pagehead-bg"><img src="{{ url_for('static', filename='img/topo_pattern_bg.svg') }}" alt=""></div>
+  <div class="pagehead-overlay"></div>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="{{ url_for('home') }}">Inicio</a> / Contacto</div>
+    <h1>Hablemos de tu proyecto</h1>
+    <p>Cuéntanos qué necesitas y te respondemos en menos de 24 horas hábiles.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="detail-grid">
+    <div>
+      {% if enviado %}
+      <div class="alert-success">
+        ✓ ¡Gracias! Hemos recibido tu mensaje y te contactaremos muy pronto.
+      </div>
+      {% endif %}
+
+      <form method="POST" action="{{ url_for('contacto') }}">
+        <div class="form-group">
+          <label for="nombre">Nombre completo</label>
+          <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre">
+        </div>
+        <div class="form-group">
+          <label for="email">Correo electrónico</label>
+          <input type="email" id="email" name="email" required placeholder="tucorreo@empresa.com">
+        </div>
+        <div class="form-group">
+          <label for="telefono">Teléfono / WhatsApp</label>
+          <input type="tel" id="telefono" name="telefono" placeholder="+57 300 000 0000">
+        </div>
+        <div class="form-group">
+          <label for="servicio">Servicio de interés</label>
+          <select id="servicio" name="servicio">
+            <option value="">Selecciona un servicio (opcional)</option>
+            {% for s in servicios.values() %}
+            <option value="{{ s.slug }}">{{ s.nombre }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="mensaje">Cuéntanos sobre tu proyecto</label>
+          <textarea id="mensaje" name="mensaje" placeholder="Ubicación, área aproximada, fecha estimada, objetivo del proyecto..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Enviar mensaje</button>
+      </form>
+    </div>
+
+    <aside>
+      <div class="sticky-card">
+        <h3 style="font-size:1.1rem;margin-bottom:1rem">Otras formas de contacto</h3>
+        <div style="display:flex;flex-direction:column;gap:.9rem">
+          <a href="https://wa.me/{{ empresa.whatsapp }}" target="_blank" class="btn btn-ghost btn-block">📱 WhatsApp directo</a>
+          <a href="mailto:{{ empresa.email }}" class="btn btn-ghost btn-block">✉️ {{ empresa.email }}</a>
+          <a href="tel:{{ empresa.telefono }}" class="btn btn-ghost btn-block">📞 {{ empresa.telefono }}</a>
+        </div>
+        <div class="divider"></div>
+        <p style="font-size:.8rem;color:var(--muted)">📍 {{ empresa.ciudad }}</p>
+        <p style="font-size:.8rem;color:var(--muted);margin-top:.5rem">Atención de lunes a viernes, 8:00 a.m. – 6:00 p.m.</p>
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

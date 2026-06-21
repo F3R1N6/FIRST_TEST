@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Proyectos — {{ empresa.nombre }}{% endblock %}
+
+{% block content %}
+<header class="pagehead">
+  <div class="pagehead-bg"><img src="{{ url_for('static', filename='img/ortho_thermal.svg') }}" alt=""></div>
+  <div class="pagehead-overlay"></div>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="{{ url_for('home') }}">Inicio</a> / Proyectos</div>
+    <h1>Galería de proyectos</h1>
+    <p>Una muestra de los entregables reales que producimos: ortomosaicos, nubes de puntos, modelos BIM y gemelos digitales.</p>
+  </div>
+</header>
+
+<div class="wrap" style="padding:2.6rem 2.2rem 1rem">
+  <div class="gal-r1">
+    <div class="gc"><img src="{{ url_for('static', filename='img/ortho_thermal.svg') }}" alt="Vista aérea"><span class="gc-tag">Fotogrametría</span><div class="gc-lbl">Vista aérea · Proyecto agrícola · 45 ha</div></div>
+    <div class="gc"><img src="{{ url_for('static', filename='img/bim_construction.svg') }}" alt="Modelo BIM"><span class="gc-tag">BIM</span><div class="gc-lbl">Modelo BIM LOD 400 · Edificio corporativo</div></div>
+    <div class="gc"><img src="{{ url_for('static', filename='img/digital_twin.svg') }}" alt="Gemelo digital"><span class="gc-tag">Gemelos</span><div class="gc-lbl">Planta industrial · Monitoreo IoT</div></div>
+  </div>
+  <div class="gal-r2">
+    <div class="gc"><img src="{{ url_for('static', filename='img/bridge_inspection.svg') }}" alt="Inspección puente"><span class="gc-tag">Inspección</span><div class="gc-lbl">Puente atirantado · Termografía</div></div>
+    <div class="gc"><img src="{{ url_for('static', filename='img/topo_scene.svg') }}" alt="Topografía"><span class="gc-tag">Topografía</span><div class="gc-lbl">Levantamiento GNSS RTK</div></div>
+    <div class="gc"><img src="{{ url_for('static', filename='img/hero_drone_mountain.svg') }}" alt="Operación drone"><span class="gc-tag">Drones</span><div class="gc-lbl">Operación aérea · Corredor vial</div></div>
+  </div>
+</div>
+
+<div class="wrap" style="padding-top:1rem">
+  <div class="sh">
+    <div class="eyebrow">Por línea de servicio</div>
+    <h2>Explora por categoría</h2>
+  </div>
+  <div class="cards3">
+    {% for s in servicios.values() %}
+    <a class="scard" href="{{ url_for('servicio_detalle', slug=s.slug) }}">
+      <img src="{{ url_for('static', filename='img/' + s.imagen) }}" alt="{{ s.nombre }}">
+      <div class="scard-body">
+        <span class="scard-tag">{{ s.tag }}</span>
+        <h3>{{ s.nombre }}</h3>
+        <p>{{ s.resumen }}</p>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="cta-s">
+    <div>
+      <h3>¿Quieres ser el<br>próximo <em>caso de éxito?</em></h3>
+      <p>Cuéntanos tu proyecto y construyamos juntos el siguiente entregable.</p>
+    </div>
+    <div class="cta-btns">
+      <a href="{{ url_for('cotizador') }}" class="btn btn-primary">Solicitar cotización</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

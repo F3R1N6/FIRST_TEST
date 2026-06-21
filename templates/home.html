@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+{% block title %}{{ empresa.nombre }} — {{ empresa.tagline }}{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+  <img class="hero-bg" src="{{ url_for('static', filename='img/hero_drone_mountain.svg') }}" alt="Drone realizando fotogrametría aérea sobre montaña">
+  <div class="hero-content">
+    <div class="hbadge"><div class="dot"></div><span>Fotogrametría · BIM · Drones · Gemelos Digitales</span></div>
+    <h1>El terreno visto<br>desde <em>otro nivel</em></h1>
+    <p class="hero-sub">Capturamos, modelamos y entregamos datos de precisión centimétrica para que tomes mejores decisiones en cada fase del proyecto.</p>
+    <div class="hero-btns">
+      <a href="{{ url_for('servicios') }}" class="btn btn-primary">Ver servicios</a>
+      <a href="{{ url_for('proyectos') }}" class="btn btn-ghost">Ver proyectos →</a>
+    </div>
+    <div class="hstats">
+      {% for st in empresa.stats %}
+      <div class="stat">
+        <div class="n">{{ st.valor }}<em>{{ st.unidad }}</em></div>
+        <div class="l">{{ st.etiqueta }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <a class="sc" href="{{ url_for('servicio_detalle', slug='fotogrametria') }}">
+    <img src="{{ url_for('static', filename='img/hero_drone_mountain.svg') }}" alt="Operación en campo">
+    <div class="sc-ov"></div><div class="slbl">Operación en campo</div>
+  </a>
+  <a class="sc" href="{{ url_for('servicio_detalle', slug='fotogrametria') }}">
+    <img src="{{ url_for('static', filename='img/ortho_thermal.svg') }}" alt="Ortomosaico">
+    <div class="sc-ov"></div><div class="slbl">Ortomosaico</div>
+  </a>
+  <a class="sc" href="{{ url_for('servicio_detalle', slug='topografia') }}">
+    <img src="{{ url_for('static', filename='img/topo_scene.svg') }}" alt="Topografía RTK">
+    <div class="sc-ov"></div><div class="slbl">Topografía RTK</div>
+  </a>
+  <a class="sc" href="{{ url_for('servicio_detalle', slug='seguimiento-obra') }}">
+    <img src="{{ url_for('static', filename='img/bim_construction.svg') }}" alt="Seguimiento de obra">
+    <div class="sc-ov"></div><div class="slbl">Seguimiento de obra</div>
+  </a>
+  <a class="sc" href="{{ url_for('servicio_detalle', slug='inspeccion-drones') }}">
+    <img src="{{ url_for('static', filename='img/bridge_inspection.svg') }}" alt="Inspección estructural">
+    <div class="sc-ov"></div><div class="slbl">Inspección estructural</div>
+  </a>
+</div>
+
+<div class="progress-track">
+  <span class="plabel">Initial</span>
+  <div class="ptrack-line"><div class="ptrack-fill"></div><div class="ptrack-dot"></div></div>
+  <span class="plabel current">Week 12</span>
+  <div class="ptrack-line" style="flex:1.2"><div class="ptrack-fill" style="width:0"></div></div>
+  <span class="plabel">Current</span>
+</div>
+
+<div class="wrap">
+  <div class="sh">
+    <div class="eyebrow">Servicios</div>
+    <h2>Tecnología que se ve,<br>resultados que se sienten</h2>
+    <p>Cada servicio combina hardware de última generación con software especializado para entregas de alta precisión. Haz clic en cualquiera para ver el detalle completo.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="vgrid">
+    {% set s = servicios['fotogrametria'] %}
+    <a class="vcard vbig" href="{{ url_for('servicio_detalle', slug=s.slug) }}">
+      <img src="{{ url_for('static', filename='img/' + s.imagen) }}" alt="{{ s.nombre }}">
+      <div class="vcard-ov"></div>
+      <div class="vtop"><span class="vtag">{{ s.nombre }}</span></div>
+      <div class="varrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="vbody"><h3>{{ s.resumen }}</h3><p>Tag: {{ s.tag }}</p></div>
+    </a>
+
+    {% set s = servicios['bim'] %}
+    <a class="vcard" href="{{ url_for('servicio_detalle', slug=s.slug) }}">
+      <img src="{{ url_for('static', filename='img/' + s.imagen) }}" alt="{{ s.nombre }}">
+      <div class="vcard-ov"></div>
+      <div class="vtop"><span class="vtag">{{ s.nombre }}</span></div>
+      <div class="varrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="vbody"><h3>BIM integrado</h3><p>Modelos inteligentes {{ s.tag }} para edificación e infraestructura.</p></div>
+    </a>
+
+    {% set s = servicios['inspeccion-drones'] %}
+    <a class="vcard" href="{{ url_for('servicio_detalle', slug=s.slug) }}">
+      <img src="{{ url_for('static', filename='img/' + s.imagen) }}" alt="{{ s.nombre }}">
+      <div class="vcard-ov"></div>
+      <div class="vtop"><span class="vtag">{{ s.nombre }}</span></div>
+      <div class="varrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="vbody"><h3>Visual y termográfica</h3><p>Puentes, torres, líneas eléctricas sin riesgo para el inspector.</p></div>
+    </a>
+
+    {% set s = servicios['topografia'] %}
+    <a class="vcard" href="{{ url_for('servicio_detalle', slug=s.slug) }}">
+      <img src="{{ url_for('static', filename='img/' + s.imagen) }}" alt="{{ s.nombre }}">
+      <div class="vcard-ov"></div>
+      <div class="vtop"><span class="vtag">{{ s.nombre }}</span></div>
+      <div class="varrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="vbody"><h3>GNSS RTK + Estación Total</h3><p>Levantamientos, replanteos y batimetrías de alta precisión.</p></div>
+    </a>
+
+    {% set s = servicios['seguimiento-obra'] %}
+    <a class="vcard vbig" href="{{ url_for('servicio_detalle', slug=s.slug) }}">
+      <img src="{{ url_for('static', filename='img/' + s.imagen) }}" alt="{{ s.nombre }}">
+      <div class="vcard-ov"></div>
+      <div class="vtop"><span class="vtag">{{ s.nombre }}</span></div>
+      <div class="varrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="vbody"><h3>Control de avance con vuelos periódicos y 4D BIM</h3><p>Cálculo de volúmenes y reportes ejecutivos comparados con cronograma.</p></div>
+    </a>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="twin">
+    <div class="twin-grid">
+      <div class="twin-vis">
+        <img src="{{ url_for('static', filename='img/digital_twin.svg') }}" alt="Gemelo digital con panel de monitoreo">
+        <div class="corners"><div class="c tl"></div><div class="c tr"></div><div class="c bl"></div><div class="c br"></div></div>
+      </div>
+      <div class="twin-info">
+        <div class="eyebrow">Tecnología avanzada</div>
+        <h3>Gemelos <em>Digitales</em><br>para infraestructura</h3>
+        <p>Una réplica digital exacta de tu activo, actualizada en tiempo real con datos de sensores IoT y vuelos periódicos. Detecta fallas, optimiza mantenimiento y decide con datos reales.</p>
+        <div class="chips">
+          <span class="chip">Monitoreo en tiempo real</span>
+          <span class="chip">Integración IoT</span>
+          <span class="chip">Alerta predictiva</span>
+          <span class="chip">BIM + GIS</span>
+          <span class="chip">Dashboard web</span>
+        </div>
+        <div style="margin-top:1.4rem">
+          <a href="{{ url_for('servicio_detalle', slug='gemelos-digitales') }}" class="btn btn-ghost">Conocer más →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <div class="sh" style="padding-bottom:.5rem">
+    <div class="eyebrow">Galería de proyectos</div>
+    <h2>Modelos que hablan<br>por sí solos</h2>
+    <p>Ortomosaicos, nubes de puntos, modelos BIM y renders de gemelos digitales reales.</p>
+  </div>
+  <a href="{{ url_for('proyectos') }}">
+  <div class="gal-r1">
+    <div class="gc"><img src="{{ url_for('static', filename='img/ortho_thermal.svg') }}" alt="Vista aérea"><span class="gc-tag">Fotogrametría</span><div class="gc-lbl">Vista aérea · Proyecto agrícola · 45 ha</div></div>
+    <div class="gc"><img src="{{ url_for('static', filename='img/bim_construction.svg') }}" alt="Modelo BIM"><span class="gc-tag">BIM</span><div class="gc-lbl">Modelo BIM LOD 400</div></div>
+    <div class="gc"><img src="{{ url_for('static', filename='img/digital_twin.svg') }}" alt="Gemelo digital"><span class="gc-tag">Gemelos</span><div class="gc-lbl">Planta industrial</div></div>
+  </div>
+  <div class="gal-r2">
+    <div class="gc"><img src="{{ url_for('static', filename='img/bridge_inspection.svg') }}" alt="Inspección puente"><span class="gc-tag">Inspección</span><div class="gc-lbl">Puente · Termografía</div></div>
+    <div class="gc"><img src="{{ url_for('static', filename='img/topo_scene.svg') }}" alt="Topografía"><span class="gc-tag">Topografía</span><div class="gc-lbl">Levantamiento GNSS</div></div>
+    <div class="gc"><img src="{{ url_for('static', filename='img/hero_drone_mountain.svg') }}" alt="Operación drone"><span class="gc-tag">Drones</span><div class="gc-lbl">Operación aérea de campo</div></div>
+  </div>
+  </a>
+</div>
+
+<div class="wrap">
+  <section class="cs">
+    <div class="sh-row">
+      <div>
+        <div class="eyebrow">Formación técnica</div>
+        <h2 style="font-size:1.9rem;font-weight:700;letter-spacing:-.02em">Cursos que abren puertas</h2>
+        <p style="color:var(--muted);font-size:.88rem;max-width:480px;margin-top:.4rem">Para ingenieros, topógrafos y técnicos que quieren dominar las herramientas del futuro del sector AEC.</p>
+      </div>
+      <a href="{{ url_for('cursos') }}" class="btn btn-ghost btn-sm">Ver todos los cursos →</a>
+    </div>
+    <div class="cgrid">
+      {% for c in cursos %}
+      <a class="ccard" href="{{ url_for('curso_detalle', slug=c.slug) }}">
+        <div class="ct"><img src="{{ url_for('static', filename='img/' + c.imagen) }}" alt="{{ c.nombre }}"></div>
+        <div class="ci">
+          <h4>{{ c.nombre }}</h4>
+          <p>{{ c.descripcion }}</p>
+          <span class="cbadge">{{ c.horas }} horas · {{ c.modalidad }}</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <div class="cta-s">
+    <div>
+      <h3>¿Listo para ver tu proyecto<br><em>desde otro ángulo?</em></h3>
+      <p>Propuesta técnica personalizada en menos de 48 horas · Sin costo</p>
+    </div>
+    <div class="cta-btns">
+      <a href="{{ url_for('contacto') }}" class="btn btn-ghost">Agendar llamada</a>
+      <a href="{{ url_for('cotizador') }}" class="btn btn-primary">Solicitar cotización</a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

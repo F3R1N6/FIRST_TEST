@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}Cotizador — {{ empresa.nombre }}{% endblock %}
+
+{% block content %}
+<header class="pagehead">
+  <div class="pagehead-bg"><img src="{{ url_for('static', filename='img/topo_pattern_bg.svg') }}" alt=""></div>
+  <div class="pagehead-overlay"></div>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="{{ url_for('home') }}">Inicio</a> / Cotizador</div>
+    <h1>Cotizador estándar</h1>
+    <p>Obtén una estimación inmediata. El valor final puede ajustarse tras la visita técnica o revisión de alcance.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="detail-grid">
+    <div>
+      <form method="POST" action="{{ url_for('cotizador') }}" id="quote-form">
+        <div class="form-group">
+          <label for="servicio-select">Servicio</label>
+          <select id="servicio-select" name="servicio">
+            {% for s in servicios.values() %}
+            <option value="{{ s.slug }}" {{ "selected" if s.slug == servicio_sel }}>{{ s.nombre }}</option>
+            {% endfor %}
+          </select>
+          <p class="hint">{{ servicios[servicio_sel].resumen }}</p>
+        </div>
+
+        <div class="form-group">
+          <label for="unidades">Cantidad estimada ({{ servicios[servicio_sel].unidad }})</label>
+          <input type="number" id="unidades" name="unidades" min="1"
+                 value="{{ resultado.unidades if resultado else servicios[servicio_sel].min_unidades }}" required>
+          <p class="hint">Mínimo facturable: {{ servicios[servicio_sel].min_unidades }} {{ servicios[servicio_sel].unidad }}{{ "s" if servicios[servicio_sel].min_unidades != 1 else "" }}</p>
+        </div>
+
+        <div class="form-group">
+          <label>Urgencia del proyecto</label>
+          <div class="radio-row">
+            <label class="radio-card">
+              <input type="radio" name="urgencia" value="estandar" {{ "checked" if not resultado or resultado.urgencia=='estandar' }}>
+              <div class="rc-title">Estándar</div>
+              <div class="rc-sub">Entrega normal</div>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="urgencia" value="prioritaria" {{ "checked" if resultado and resultado.urgencia=='prioritaria' }}>
+              <div class="rc-title">Prioritaria</div>
+              <div class="rc-sub">+25% · entrega acelerada</div>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="urgencia" value="urgente" {{ "checked" if resultado and resultado.urgencia=='urgente' }}>
+              <div class="rc-title">Urgente</div>
+              <div class="rc-sub">+50% · máxima prioridad</div>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Entregables adicionales (opcional)</label>
+          <div class="checkbox-row">
+            <label class="checkbox-item">
+              <input type="checkbox" name="extras" value="reporte_ejecutivo"> Reporte ejecutivo con análisis comparativo
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="extras" value="visita_adicional"> Visita técnica adicional de validación
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="extras" value="formato_extra"> Entrega en formatos adicionales (IFC, LAS, KMZ)
+            </label>
+          </div>
+          <p class="hint">Cada entregable adicional añade un 8% sobre el subtotal.</p>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Calcular cotización</button>
+      </form>
+    </div>
+
+    <aside>
+      {% if resultado %}
+      <div class="quote-box">
+        <h3 style="font-size:1.05rem;margin-bottom:1rem">{{ resultado.servicio.nombre }}</h3>
+        <div class="quote-row"><span>Costo base (movilización / configuración)</span><span>${{ "{:,.0f}".format(resultado.precio_base).replace(",", ".") }}</span></div>
+        <div class="quote-row"><span>{{ resultado.unidades }} {{ resultado.servicio.unidad }}{{ "s" if resultado.unidades != 1 else "" }}</span><span>${{ "{:,.0f}".format(resultado.subtotal_variable).replace(",", ".") }}</span></div>
+        {% if resultado.factor_urgencia != 1.0 %}
+        <div class="quote-row"><span>Recargo por urgencia ({{ ((resultado.factor_urgencia - 1) * 100)|round|int }}%)</span><span>incluido</span></div>
+        {% endif %}
+        {% if resultado.extra_count > 0 %}
+        <div class="quote-row"><span>{{ resultado.extra_count }} entregable(s) adicional(es)</span><span>+${{ "{:,.0f}".format(resultado.recargo_extras).replace(",", ".") }}</span></div>
+        {% endif %}
+        <div class="quote-row total"><span>Total estimado</span><span>${{ "{:,.0f}".format(resultado.total).replace(",", ".") }} COP</span></div>
+      </div>
+
+      <form method="POST" action="{{ url_for('cotizador_enviar') }}" style="margin-top:1.2rem">
+        <input type="hidden" name="servicio" value="{{ resultado.servicio.slug }}">
+        <input type="hidden" name="total" value="{{ resultado.total }}">
+        <div class="form-group">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre">
+        </div>
+        <div class="form-group">
+          <label for="email">Correo electrónico</label>
+          <input type="email" id="email" name="email" required placeholder="tucorreo@empresa.com">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Enviar esta cotización</button>
+      </form>
+      <a href="https://wa.me/{{ empresa.whatsapp }}?text=Hola%2C%20cotic%C3%A9%20{{ resultado.servicio.nombre|urlencode }}%20por%20%24{{ resultado.total }}%20COP%20y%20quiero%20más%20información" target="_blank" class="btn btn-ghost btn-block" style="margin-top:.8rem">Enviar por WhatsApp</a>
+
+      {% else %}
+      <div class="sticky-card">
+        <img src="{{ url_for('static', filename='img/' + servicios[servicio_sel].imagen) }}" alt="{{ servicios[servicio_sel].nombre }}">
+        <h3 style="font-size:1.05rem;margin-bottom:.6rem">{{ servicios[servicio_sel].nombre }}</h3>
+        <p style="font-size:.85rem;color:var(--muted);line-height:1.7">{{ servicios[servicio_sel].resumen }}</p>
+        <div class="divider"></div>
+        <p style="font-size:.78rem;color:var(--muted)">Completa el formulario para ver tu estimación de precio al instante.</p>
+      </div>
+      {% endif %}
+    </aside>
+  </div>
+</div>
+{% endblock %}

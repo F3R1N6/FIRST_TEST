@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Cursos — {{ empresa.nombre }}{% endblock %}
+
+{% block content %}
+<header class="pagehead">
+  <div class="pagehead-bg"><img src="{{ url_for('static', filename='img/training_scene.svg') }}" alt=""></div>
+  <div class="pagehead-overlay"></div>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="{{ url_for('home') }}">Inicio</a> / Cursos</div>
+    <h1>Formación técnica especializada</h1>
+    <p>Programas diseñados para ingenieros, topógrafos y técnicos que quieren dominar las herramientas del futuro del sector AEC.</p>
+  </div>
+</header>
+
+<div class="wrap" style="padding:2.6rem 2.2rem">
+  <div class="cards3">
+    {% for c in cursos %}
+    <a class="scard" href="{{ url_for('curso_detalle', slug=c.slug) }}">
+      <img src="{{ url_for('static', filename='img/' + c.imagen) }}" alt="{{ c.nombre }}">
+      <div class="scard-body">
+        <span class="scard-tag">{{ c.horas }} horas · {{ c.modalidad }}</span>
+        <h3>{{ c.nombre }}</h3>
+        <p>{{ c.descripcion }}</p>
+        <div class="scard-foot">
+          <span class="price">${{ "{:,.0f}".format(c.precio).replace(",", ".") }} <em>COP</em></span>
+          <span style="color:var(--cyan);font-size:.8rem">Ver temario →</span>
+        </div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="cta-s">
+    <div>
+      <h3>¿Quieres formación<br><em>a medida para tu equipo?</em></h3>
+      <p>Diseñamos programas in-company adaptados a tu industria y nivel técnico.</p>
+    </div>
+    <div class="cta-btns">
+      <a href="{{ url_for('contacto') }}" class="btn btn-primary">Solicitar programa in-company</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

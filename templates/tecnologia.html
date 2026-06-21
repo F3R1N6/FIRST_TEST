@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Tecnología — {{ empresa.nombre }}{% endblock %}
+
+{% block content %}
+<header class="pagehead">
+  <div class="pagehead-bg"><img src="{{ url_for('static', filename='img/digital_twin.svg') }}" alt=""></div>
+  <div class="pagehead-overlay"></div>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="{{ url_for('home') }}">Inicio</a> / Tecnología</div>
+    <h1>Del vuelo al entregable</h1>
+    <p>Un flujo de trabajo integrado donde cada paso alimenta al siguiente, sin pérdida de precisión ni datos.</p>
+  </div>
+</header>
+
+<div class="wrap" style="padding:2.8rem 2.2rem">
+  <div class="detail-grid" style="grid-template-columns:1fr 1fr">
+    <div>
+      <div class="eyebrow">Fase 01 · Planificación</div>
+      <h2 style="margin-top:.3rem">Diseño de vuelo y GCPs</h2>
+      <p class="lead" style="font-size:.88rem">Configuración de plan de vuelo, cobertura y puntos de control en tierra para garantizar precisión geodésica desde el inicio.</p>
+    </div>
+    <div>
+      <div class="eyebrow">Fase 02 · Captura</div>
+      <h2 style="margin-top:.3rem">Vuelo y adquisición de datos</h2>
+      <p class="lead" style="font-size:.88rem">Operación con drones certificados, sensores RGB, multiespectrales y LiDAR según los requerimientos del proyecto.</p>
+    </div>
+    <div>
+      <div class="eyebrow">Fase 03 · Procesamiento</div>
+      <h2 style="margin-top:.3rem">Fotogrametría y modelado</h2>
+      <p class="lead" style="font-size:.88rem">Generación de nubes de puntos, MDT, ortomosaicos y modelos 3D georreferenciados con control de calidad.</p>
+    </div>
+    <div>
+      <div class="eyebrow" style="color:var(--orange)">Fase 04 · Entrega</div>
+      <h2 style="margin-top:.3rem">Informe y plataforma digital</h2>
+      <p class="lead" style="font-size:.88rem">Dashboard interactivo, modelos BIM y exportaciones compatibles con cualquier software del cliente.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="sh" style="padding-top:0">
+    <div class="eyebrow">Equipos y software</div>
+    <h2>Stack tecnológico</h2>
+    <p>Trabajamos con hardware certificado y software líder de la industria para garantizar interoperabilidad con tus equipos.</p>
+  </div>
+  <div class="app-tags" style="margin-top:1rem">
+    <span class="app-tag">DJI Matrice / Phantom RTK</span>
+    <span class="app-tag">Sensores LiDAR y multiespectrales</span>
+    <span class="app-tag">GNSS RTK (Emlid / Trimble)</span>
+    <span class="app-tag">Agisoft Metashape</span>
+    <span class="app-tag">Pix4D</span>
+    <span class="app-tag">Autodesk Revit / Civil 3D</span>
+    <span class="app-tag">Navisworks</span>
+    <span class="app-tag">QGIS / ArcGIS</span>
+    <span class="app-tag">Power BI para dashboards IoT</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="cta-s">
+    <div>
+      <h3>¿Quieres conocer el detalle<br><em>técnico de tu proyecto?</em></h3>
+      <p>Agenda una llamada con nuestro equipo técnico sin costo.</p>
+    </div>
+    <div class="cta-btns">
+      <a href="{{ url_for('contacto') }}" class="btn btn-primary">Agendar llamada</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

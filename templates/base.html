@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}{{ empresa.nombre }} — {{ empresa.tagline }}{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<nav class="nav">
+  <a href="{{ url_for('home') }}" class="logo">
+    <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+      <polygon points="18,2 33,10 33,26 18,34 3,26 3,10" stroke="#00D4FF" stroke-width="1.5" fill="rgba(0,212,255,0.07)"/>
+      <polygon points="18,8 28,13.5 28,24.5 18,30 8,24.5 8,13.5" stroke="#00D4FF" stroke-width="0.7" fill="none" opacity="0.4"/>
+      <circle cx="18" cy="18" r="3" fill="#00D4FF"/>
+    </svg>
+    GEO<span>SCAN</span> INGENIERÍA
+  </a>
+  <button class="nav-toggle" aria-label="Abrir menú">☰</button>
+  <ul>
+    <li><a href="{{ url_for('servicios') }}" class="{{ 'active' if active=='servicios' }}">Servicios</a></li>
+    <li><a href="{{ url_for('tecnologia') }}" class="{{ 'active' if active=='tecnologia' }}">Tecnología</a></li>
+    <li><a href="{{ url_for('cursos') }}" class="{{ 'active' if active=='cursos' }}">Cursos</a></li>
+    <li><a href="{{ url_for('proyectos') }}" class="{{ 'active' if active=='proyectos' }}">Proyectos</a></li>
+    <li><a href="{{ url_for('contacto') }}" class="{{ 'active' if active=='contacto' }}">Contacto</a></li>
+    <li><a href="{{ url_for('cotizador') }}" class="btn-cta">Cotizar</a></li>
+  </ul>
+</nav>
+
+{% block content %}{% endblock %}
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">
+          <svg width="22" height="22" viewBox="0 0 36 36" fill="none">
+            <polygon points="18,2 33,10 33,26 18,34 3,26 3,10" stroke="#00D4FF" stroke-width="1.5" fill="rgba(0,212,255,0.07)"/>
+            <circle cx="18" cy="18" r="3" fill="#00D4FF"/>
+          </svg>
+          GEO<span>SCAN</span> INGENIERÍA
+        </div>
+        <p style="max-width:280px">Tecnología aplicada a la ingeniería: fotogrametría, BIM, topografía y gemelos digitales para decisiones más precisas.</p>
+      </div>
+      <div>
+        <h5>Servicios</h5>
+        {% for s in servicios_nav.values() %}
+        <a href="{{ url_for('servicio_detalle', slug=s.slug) }}">{{ s.nombre }}</a>
+        {% endfor %}
+      </div>
+      <div>
+        <h5>Compañía</h5>
+        <a href="{{ url_for('tecnologia') }}">Tecnología</a>
+        <a href="{{ url_for('cursos') }}">Cursos</a>
+        <a href="{{ url_for('proyectos') }}">Proyectos</a>
+        <a href="{{ url_for('contacto') }}">Contacto</a>
+      </div>
+      <div>
+        <h5>Contacto</h5>
+        <a href="mailto:{{ empresa.email }}">{{ empresa.email }}</a>
+        <a href="tel:{{ empresa.telefono }}">{{ empresa.telefono }}</a>
+        <p>{{ empresa.ciudad }}</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2025 {{ empresa.nombre }} · Todos los derechos reservados</p>
+      <div class="foot-links">
+        <a href="{{ url_for('cotizador') }}">Cotizar</a>
+        <a href="https://wa.me/{{ empresa.whatsapp }}" target="_blank">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/{{ empresa.whatsapp }}?text=Hola%2C%20quiero%20información%20sobre%20sus%20servicios" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.93.56 3.72 1.5 5.25L2 22l5.02-1.6a9.8 9.8 0 0 0 5.02 1.36c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 17.93a8 8 0 0 1-4.08-1.12l-.29-.17-3.02.96.97-2.94-.19-.3a7.97 7.97 0 0 1-1.23-4.25c0-4.42 3.6-8.02 8.02-8.02 4.42 0 8.02 3.6 8.02 8.02 0 4.42-3.6 8.02-8.02 8.02zm4.4-6.02c-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.92-1.18-.71-.63-1.19-1.41-1.33-1.65-.14-.24-.01-.37.11-.49.12-.12.27-.31.4-.46.13-.16.17-.27.26-.45.08-.18.04-.33-.04-.45-.08-.12-.62-1.49-.85-2.04-.17-.41-.34-.36-.48-.36-.12 0-.27 0-.41.01-.14.01-.37.06-.57.3-.2.24-.76.74-.76 1.79 0 1.05.77 2.07.88 2.21.11.14 1.5 2.29 3.64 3.12 1.81.7 2.18.59 2.57.55.39-.04 1.27-.52 1.45-1.02.18-.5.18-.93.13-1.02-.05-.09-.18-.14-.42-.27z"/></svg>
+</a>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ c.nombre }} — {{ empresa.nombre }}{% endblock %}
+
+{% block content %}
+<header class="pagehead">
+  <div class="pagehead-bg"><img src="{{ url_for('static', filename='img/' + c.imagen) }}" alt=""></div>
+  <div class="pagehead-overlay"></div>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="{{ url_for('home') }}">Inicio</a> / <a href="{{ url_for('cursos') }}">Cursos</a> / {{ c.nombre }}</div>
+    <h1>{{ c.nombre }}</h1>
+    <p>{{ c.descripcion }}</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="detail-grid">
+    <div>
+      <h2>Temario</h2>
+      <ul class="check-list">
+        {% for tema in c.temario %}
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> {{ tema }}</li>
+        {% endfor %}
+      </ul>
+
+      <div class="divider"></div>
+
+      <h2>Otros cursos</h2>
+      <div class="related-row">
+        {% for o in otros %}
+        <a class="rel-card" href="{{ url_for('curso_detalle', slug=o.slug) }}">
+          <img src="{{ url_for('static', filename='img/' + o.imagen) }}" alt="{{ o.nombre }}">
+          <div><h5>{{ o.nombre }}</h5><span>{{ o.horas }} horas</span></div>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+
+    <aside>
+      <div class="sticky-card">
+        <img src="{{ url_for('static', filename='img/' + c.imagen) }}" alt="{{ c.nombre }}">
+        <div class="price-tag">Inversión</div>
+        <div class="price-val">${{ "{:,.0f}".format(c.precio).replace(",", ".") }} <span>COP</span></div>
+        <p style="font-size:.8rem;color:var(--muted);margin-bottom:1.2rem">
+          {{ c.horas }} horas · Modalidad {{ c.modalidad }}
+        </p>
+        <a href="{{ url_for('contacto') }}?curso={{ c.slug }}" class="btn btn-primary btn-block">Inscribirme</a>
+        <a href="https://wa.me/{{ empresa.whatsapp }}?text=Hola%2C%20quiero%20información%20del%20curso%20{{ c.nombre|urlencode }}" target="_blank" class="btn btn-ghost btn-block" style="margin-top:.7rem">Preguntar por WhatsApp</a>
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

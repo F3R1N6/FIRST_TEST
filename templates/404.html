@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Página no encontrada — {{ empresa.nombre }}{% endblock %}
+
+{% block content %}
+<div class="wrap">
+  <div class="empty-state" style="max-width:480px;margin:4rem auto">
+    <h2 style="font-size:2.5rem">404</h2>
+    <p>No encontramos la página que buscas. Puede que el enlace haya cambiado.</p>
+    <div style="margin-top:2rem">
+      <a href="{{ url_for('home') }}" class="btn btn-primary">Volver al inicio</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

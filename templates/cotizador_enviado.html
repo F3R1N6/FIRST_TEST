@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Cotización enviada — {{ empresa.nombre }}{% endblock %}
+
+{% block content %}
+<div class="wrap">
+  <div class="empty-state" style="max-width:520px;margin:3rem auto">
+    <div style="font-size:3rem;margin-bottom:1rem">✓</div>
+    <h2>¡Gracias{{ ", " + nombre if nombre }}!</h2>
+    <p>Tu cotización fue recibida. Uno de nuestros ingenieros la revisará y te contactará en menos de 24 horas hábiles con la propuesta formal.</p>
+    <div style="margin-top:2rem;display:flex;gap:.8rem;justify-content:center">
+      <a href="{{ url_for('home') }}" class="btn btn-ghost">Volver al inicio</a>
+      <a href="{{ url_for('servicios') }}" class="btn btn-primary">Ver más servicios</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}{{ s.nombre }} — {{ empresa.nombre }}{% endblock %}
+
+{% block content %}
+<header class="pagehead">
+  <div class="pagehead-bg"><img src="{{ url_for('static', filename='img/' + s.imagen) }}" alt=""></div>
+  <div class="pagehead-overlay"></div>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="{{ url_for('home') }}">Inicio</a> / <a href="{{ url_for('servicios') }}">Servicios</a> / {{ s.nombre }}</div>
+    <h1>{{ s.nombre }}</h1>
+    <p>{{ s.resumen }}</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="detail-grid">
+    <div>
+      <p class="lead">{{ s.descripcion_larga }}</p>
+
+      <h2>Entregables</h2>
+      <ul class="check-list">
+        {% for item in s.entregables %}
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> {{ item }}</li>
+        {% endfor %}
+      </ul>
+
+      <h2>Aplicaciones típicas</h2>
+      <div class="app-tags">
+        {% for app in s.aplicaciones %}
+        <span class="app-tag">{{ app }}</span>
+        {% endfor %}
+      </div>
+
+      <div class="divider"></div>
+
+      <h2>Proyectos relacionados</h2>
+      <div class="related-row">
+        {% for o in otros %}
+        <a class="rel-card" href="{{ url_for('servicio_detalle', slug=o.slug) }}">
+          <img src="{{ url_for('static', filename='img/' + o.imagen) }}" alt="{{ o.nombre }}">
+          <div><h5>{{ o.nombre }}</h5><span>{{ o.tag }}</span></div>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+
+    <aside>
+      <div class="sticky-card">
+        <img src="{{ url_for('static', filename='img/' + s.imagen) }}" alt="{{ s.nombre }}">
+        <div class="price-tag">Precio estimado desde</div>
+        <div class="price-val">${{ "{:,.0f}".format(s.precio_base).replace(",", ".") }} <span>COP base</span></div>
+        <p style="font-size:.8rem;color:var(--muted);margin-bottom:1.2rem">
+          + ${{ "{:,.0f}".format(s.precio_por_unidad).replace(",", ".") }} COP por {{ s.unidad }}
+          (mínimo {{ s.min_unidades }} {{ s.unidad }}{{ "s" if s.min_unidades != 1 else "" }})
+        </p>
+        <a href="{{ url_for('cotizador') }}?servicio={{ s.slug }}" class="btn btn-primary btn-block">Cotizar este servicio</a>
+        <a href="{{ url_for('contacto') }}" class="btn btn-ghost btn-block" style="margin-top:.7rem">Hablar con un asesor</a>
+        <a href="https://wa.me/{{ empresa.whatsapp }}?text=Hola%2C%20quiero%20información%20sobre%20{{ s.nombre|urlencode }}" target="_blank" class="btn btn-ghost btn-block" style="margin-top:.7rem">Escribir por WhatsApp</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="cta-s">
+    <div>
+      <h3>¿Tienes un proyecto de<br><em>{{ s.nombre|lower }}</em>?</h3>
+      <p>Recibe una propuesta técnica personalizada en menos de 48 horas.</p>
+    </div>
+    <div class="cta-btns">
+      <a href="{{ url_for('cotizador') }}?servicio={{ s.slug }}" class="btn btn-primary">Cotizar ahora</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
